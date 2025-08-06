@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Cristina Naumko - Advocacia Especializada</title>
+    <meta name="description" content="Dra. Cristina Fagundes Naumko - Advocacia especializada em Direito Previdenciário, Civil, Família e Consumidor. Mais de 10 anos de experiência.">
+    <style>
+        /* Reset e Variáveis CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vinho-escuro: #480312;
+            --vinho-medio: #803134;
+            --vinho-claro: #b14246;
+            --bege: #d8d2c5;
+            --branco: #ffffff;
+            --cinza-claro: #f8f9fa;
+            --preto: #000000;
+            
+            /* Gradientes */
+            --gradiente-hero: linear-gradient(135deg, var(--vinho-escuro) 0%, var(--vinho-medio) 100%);
+            --gradiente-card: linear-gradient(145deg, var(--branco) 0%, var(--cinza-claro) 100%);
+            --gradiente-button: linear-gradient(135deg, var(--vinho-claro) 0%, var(--vinho-medio) 100%);
+            
+            /* Sombras */
+            --sombra-card: 0 10px 30px rgba(72, 3, 18, 0.1);
+            --sombra-hover: 0 20px 60px rgba(72, 3, 18, 0.2);
+            --sombra-button: 0 8px 25px rgba(177, 66, 70, 0.3);
+            
+            /* Tipografia */
+            --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-secondary: Georgia, 'Times New Roman', serif;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--preto);
+            background-color: var(--branco);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(72, 3, 18, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--sombra-card);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--vinho-escuro);
+            text-decoration: none;
+            font-family: var(--font-secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--vinho-escuro);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--vinho-claro);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--vinho-claro);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            padding: 10px 40px 10px 15px;
+            border: 2px solid var(--bege);
+            border-radius: 25px;
+            background: var(--cinza-claro);
+            color: var(--vinho-escuro);
+            font-size: 14px;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--vinho-claro);
+            background: var(--branco);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--vinho-medio);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .contact-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradiente-button);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--branco);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .contact-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-button);
+        }
+
+        .cta-header {
+            background: var(--gradiente-button);
+            color: var(--branco);
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-header:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-button);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--vinho-escuro);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradiente-hero);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,0 1000,300 1000,1000 0,700"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--branco);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-family: var(--font-secondary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: var(--branco);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+            color: var(--bege);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--bege);
+            color: var(--vinho-escuro);
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--bege);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--bege);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(216, 210, 197, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--branco);
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--branco);
+            color: var(--vinho-escuro);
+            border-color: var(--branco);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-placeholder {
+            width: 400px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--branco);
+            font-size: 1.2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Seções Principais */
+        .section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-subtitle {
+            color: var(--vinho-claro);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--vinho-escuro);
+            margin-bottom: 20px;
+            font-family: var(--font-secondary);
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--vinho-medio);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Cards de Destaque */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: var(--gradiente-card);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--sombra-card);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(72, 3, 18, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradiente-button);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--branco);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--vinho-escuro);
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: var(--vinho-medio);
+            line-height: 1.6;
+        }
+
+        /* Seção Sobre */
+        .about-section {
+            background: var(--cinza-claro);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-placeholder {
+            width: 100%;
+            height: 500px;
+            background: var(--bege);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--vinho-escuro);
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .about-content h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--vinho-escuro);
+            margin-bottom: 20px;
+            font-family: var(--font-secondary);
+        }
+
+        .about-content p {
+            color: var(--vinho-medio);
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .qualifications {
+            background: var(--branco);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .qualifications h4 {
+            color: var(--vinho-escuro);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .qualifications ul {
+            list-style: none;
+        }
+
+        .qualifications li {
+            color: var(--vinho-medio);
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .qualifications li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--vinho-claro);
+            font-weight: bold;
+        }
+
+        /* Áreas de Atuação */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--branco);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-card);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--vinho-claro);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-hover);
+            border-left-color: var(--vinho-escuro);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-right: 20px;
+            color: var(--vinho-claro);
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--vinho-escuro);
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            color: var(--vinho-medio);
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+            line-height: 1.5;
+        }
+
+        .service-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--vinho-claro);
+            font-weight: bold;
+        }
+
+        /* Processo de Trabalho */
+        .process-section {
+            background: var(--cinza-claro);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradiente-button);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--branco);
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--vinho-escuro);
+            margin-bottom: 15px;
+        }
+
+        .step-description {
+            color: var(--vinho-medio);
+            line-height: 1.6;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--branco);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--sombra-card);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            background: var(--branco);
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--vinho-escuro);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--cinza-claro);
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: var(--cinza-claro);
+        }
+
+        .faq-answer.active {
+            padding: 25px 30px;
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            color: var(--vinho-medio);
+            line-height: 1.6;
+        }
+
+        /* Contato */
+        .contact-section {
+            background: var(--cinza-claro);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info {
+            background: var(--branco);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradiente-button);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--branco);
+            font-size: 1.2rem;
+        }
+
+        .contact-item-content h4 {
+            color: var(--vinho-escuro);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .contact-item-content p {
+            color: var(--vinho-medio);
+            line-height: 1.5;
+        }
+
+        .contact-form {
+            background: var(--branco);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--sombra-card);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--vinho-escuro);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--bege);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--cinza-claro);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--vinho-claro);
+            background: var(--branco);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--gradiente-button);
+            color: var(--branco);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-button);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--vinho-escuro);
+            color: var(--branco);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--bege);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: var(--bege);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--branco);
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Animações Avançadas */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInScale {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(177, 66, 70, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(177, 66, 70, 0.6);
+            }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Micro-interações Avançadas */
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-icon {
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            animation: pulse 2s infinite;
+        }
+
+        .service-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradiente-button);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2);
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .contact-icon {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .contact-icon:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn-primary,
+        .btn-secondary,
+        .cta-header,
+        .submit-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before,
+        .btn-secondary::before,
+        .cta-header::before,
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before,
+        .btn-secondary:hover::before,
+        .cta-header:hover::before,
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .process-step {
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+        }
+
+        .process-step:hover .step-number {
+            animation: glow 2s infinite;
+        }
+
+        .nav-menu a {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-input:focus {
+            animation: glow 0.5s ease;
+        }
+
+        .whatsapp-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .whatsapp-float:hover {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        /* Efeitos de Loading */
+        .hero-placeholder,
+        .about-placeholder {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-placeholder::before,
+        .about-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        /* Efeitos de Texto */
+        .section-title {
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gradiente-button);
+            border-radius: 2px;
+        }
+
+        .hero-content h1 {
+            background: linear-gradient(135deg, var(--branco) 0%, var(--bege) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Efeitos de Scroll */
+        .header {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .header.scrolled {
+            transform: translateY(0);
+            backdrop-filter: blur(15px);
+        }
+
+        /* Efeitos de Formulário */
+        .form-group input:focus,
+        .form-group textarea:focus {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(177, 66, 70, 0.15);
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group label {
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus + label,
+        .form-group textarea:focus + label {
+            color: var(--vinho-claro);
+            transform: translateY(-2px);
+        }
+
+        /* Efeitos de FAQ */
+        .faq-question {
+            position: relative;
+        }
+
+        .faq-question::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--vinho-claro);
+            transition: width 0.3s ease;
+        }
+
+        .faq-question:hover::before {
+            width: 100%;
+        }
+
+        .faq-answer {
+            background: linear-gradient(135deg, var(--cinza-claro) 0%, rgba(248, 249, 250, 0.5) 100%);
+        }
+
+        /* Efeitos de Estatísticas */
+        .stat-item {
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            background: linear-gradient(135deg, var(--bege) 0%, var(--branco) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Efeitos de Footer */
+        .footer-section a {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--bege);
+            transition: width 0.3s ease;
+        }
+
+        .footer-section a:hover::before {
+            width: 100%;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .search-input {
+                width: 200px;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .features-grid,
+            .services-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                height: 70px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-icons {
+                display: none;
+            }
+
+            .search-input {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#inicio" class="logo">Cristina Naumko</a>
+            
+            <nav class="nav-menu">
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#processo">Como Trabalhamos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Digite sua busca...">
+                    <button class="search-btn">🔍</button>
+                </div>
+
+                <div class="contact-icons">
+                    <a href="mailto:naumko.advocacia@gmail.com" class="contact-icon" title="E-mail">✉</a>
+                    <a href="https://wa.me/5551982108719" class="contact-icon" title="WhatsApp">📱</a>
+                    <a href="tel:+5551982108719" class="contact-icon" title="Telefone">📞</a>
+                </div>
+
+                <a href="https://wa.me/5551982108719" class="cta-header">Solicitar Atendimento</a>
+                
+                <button class="mobile-menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-container">
+            <div class="hero-content fade-in-left">
+                <h1>Advocacia Especializada</h1>
+                <p class="hero-subtitle">Dra. Cristina Fagundes Naumko (OAB/RS 114.687) - Mais de 10 anos de experiência. Atendimento presencial ou online/whatsapp. Advogada para processar empresa e obter indenização</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Anos de Experiência</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Casos Resolvidos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Taxa de Sucesso</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24h</span>
+                        <span class="stat-label">Tempo de Resposta</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#contato" class="btn-primary">Fale Conosco</a>
+                    <a href="#servicos" class="btn-secondary">Áreas de Atuação</a>
+                </div>
+            </div>
+
+            <div class="hero-image fade-in-right">
+                <div class="hero-placeholder">
+                    <div>
+                        <h3>Credibilidade em Serviços Jurídicos</h3>
+                        <p>Avaliação dos clientes</p>
+                        <div style="font-size: 2rem; color: #d8d2c5; margin: 10px 0;">★★★★★</div>
+                        <p><strong>4,9 de 5</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🤝</div>
+                    <h3 class="feature-title">Compromisso com atendimento online e por whatsapp</h3>
+                    <p class="feature-description">Agimos com rapidez e competência. Você será atendido rapidamente por uma advogada para tirar suas dúvidas</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚖️</div>
+                    <h3 class="feature-title">Especialista em Processos e Indenização</h3>
+                    <p class="feature-description">Advogada especialista e altamente qualificada para ajudá-lo com as suas necessidades jurídicas.</p>
+                </div>
+
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">Política de atendimento pro-bono (gratuito)</h3>
+                    <p class="feature-description">Em alguns casos nosso escritório de advocacia avalia as condições financeiras do cliente e oferece dentro das normas da OAB o atendimento gratuito</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section section" id="sobre">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Equipe</div>
+                <h2 class="section-title">Advogada Especializada</h2>
+            </div>
+
+            <div class="about-container">
+                <div class="about-image fade-in-left">
+                    <div class="about-placeholder">
+                        <div>
+                            <h4>OAB/RS 114.687</h4>
+                            <h3>Cristina Fagundes Naumko</h3>
+                            <p>Proprietária e CEO</p>
+                            <br>
+                            <p><strong>Especialidades:</strong> Especialista em Direito Previdenciário, Civil, Família e Consumidor</p>
+                            <p><strong>Idiomas:</strong> Português</p>
+                            <p><strong>E-mail:</strong> naumko.advocacia@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-content fade-in-right">
+                    <h3>Cristina Naumko</h3>
+                    <p>A Dra. Cristina Fagundes Naumko, OAB/RS 114.687, é proprietária do Escritório Naumko Sociedade Individual de Advocacia, oferecendo soluções jurídicas personalizadas e humanizadas.</p>
+                    
+                    <p>Com mais de 10 anos de experiência, alia excelência técnica, ética e sensibilidade na defesa dos direitos de seus clientes, sempre priorizando transparência e estratégias adaptadas. Formada em Direito pela UniRitter e com pós-graduação em Direito Processual Civil pela ESA em parceria com a FMP, ela se mantém atualizada por meio de cursos e especializações, garantindo uma atuação precisa e inovadora.</p>
+
+                    <div class="qualifications">
+                        <h4>Qualificações e Especializações</h4>
+                        <ul>
+                            <li>OAB/RS 114.687 - Advogada inscrita</li>
+                            <li>Graduação em Direito - UniRitter</li>
+                            <li>Pós-graduação em Direito Processual Civil - ESA/FMP</li>
+                            <li>Especialização em Direito Previdenciário</li>
+                            <li>Mais de 10 anos de experiência prática</li>
+                            <li>Atendimento em todo território do Brasil</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Áreas de Atuação</div>
+                <h2 class="section-title">Áreas de Atuação do Escritório de Advocacia</h2>
+                <p class="section-description">Atendimento personalizado em todo o território do Brasil</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">🏦</div>
+                        <h3 class="service-title">Direito Previdenciário</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>Aposentadorias por tempo de contribuição</li>
+                        <li>Aposentadorias por idade</li>
+                        <li>Pensão por morte</li>
+                        <li>Auxílio-doença e auxílio-acidente</li>
+                        <li>Aposentadoria por invalidez</li>
+                        <li>BPC/LOAS para idosos e deficientes</li>
+                        <li>Revisões de benefícios</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">👨‍👩‍👧‍👦</div>
+                        <h3 class="service-title">Direito Civil e Família</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>Divórcio consensual e litigioso</li>
+                        <li>Guarda de filhos e regulamentação de visitas</li>
+                        <li>Pensão alimentícia</li>
+                        <li>Inventário e partilha de bens</li>
+                        <li>Contratos e obrigações</li>
+                        <li>Responsabilidade civil</li>
+                        <li>Direito de propriedade e posse</li>
+                    </ul>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-header">
+                        <div class="service-icon">🛒</div>
+                        <h3 class="service-title">Direito do Consumidor</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>Práticas comerciais abusivas</li>
+                        <li>Cláusulas contratuais abusivas</li>
+                        <li>Reparação de danos materiais e morais</li>
+                        <li>Vícios e defeitos em produtos</li>
+                        <li>Responsabilidade por serviços defeituosos</li>
+                        <li>Ações coletivas de consumo</li>
+                        <li>Negociação com fornecedores</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section section" id="processo">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Como Trabalhamos</div>
+                <h2 class="section-title">Nosso processo transparente e eficiente</h2>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-step fade-in">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Consulta Inicial</h3>
+                    <p class="step-description">Análise gratuita do seu caso, orientação sobre direitos e definição da melhor estratégia jurídica.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Planejamento</h3>
+                    <p class="step-description">Elaboração de estratégia personalizada, definição de prazos e apresentação de proposta transparente.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Execução</h3>
+                    <p class="step-description">Acompanhamento integral do processo com atualizações constantes e comunicação clara.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Resultado</h3>
+                    <p class="step-description">Conclusão exitosa do caso com orientações para o futuro e suporte pós-processo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Perguntas Frequentes</div>
+                <h2 class="section-title">Tire suas principais dúvidas</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item fade-in">
+                    <button class="faq-question">
+                        Como funciona a consulta inicial?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>A consulta inicial é gratuita e pode ser realizada presencialmente, por telefone ou WhatsApp. Durante esta consulta, analisamos seu caso, orientamos sobre seus direitos e definimos a melhor estratégia jurídica para sua situação.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <button class="faq-question">
+                        Quais documentos preciso levar?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Os documentos necessários variam conforme o tipo de caso. Geralmente solicitamos RG, CPF, comprovante de residência e documentos específicos relacionados ao seu caso. Orientamos sobre a documentação necessária durante o primeiro contato.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <button class="faq-question">
+                        Vocês atendem em todo o Brasil?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim, atendemos clientes em todo o território nacional. Oferecemos atendimento presencial em nosso escritório em Alvorada/RS e atendimento online via WhatsApp, telefone e videoconferência para clientes de outras localidades.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <button class="faq-question">
+                        Como são os honorários?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Trabalhamos com total transparência nos honorários. Os valores são definidos conforme a complexidade do caso e podem ser pagos de forma parcelada. Em alguns casos, oferecemos atendimento pro-bono conforme as normas da OAB.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item fade-in">
+                    <button class="faq-question">
+                        Qual o prazo médio para resolução dos casos?
+                        <span>+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>O prazo varia conforme a complexidade e tipo do caso. Casos administrativos podem levar de 3 a 12 meses, enquanto processos judiciais podem levar de 1 a 3 anos. Mantemos nossos clientes sempre informados sobre o andamento.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section" id="contato">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Entre em Contato</div>
+                <h2 class="section-title">Fale com a nossa especialista, e dê o primeiro passo rumo à solução dos seus desafios.</h2>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info fade-in-left">
+                    <h3 style="color: var(--vinho-escuro); margin-bottom: 30px;">Informações de Contato</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div class="contact-item-content">
+                            <h4>Endereço</h4>
+                            <p>Avenida Presidente Getúlio Vargas, 1798, sala 09<br>
+                            Bela Vista, Alvorada - RS<br>
+                            CEP: 94810-000</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div class="contact-item-content">
+                            <h4>Telefone</h4>
+                            <p>(51) 98210-8719</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon">✉️</div>
+                        <div class="contact-item-content">
+                            <h4>E-mail</h4>
+                            <p>naumko.advocacia@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📷</div>
+                        <div class="contact-item-content">
+                            <h4>Instagram</h4>
+                            <p>@cristinanaumko</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-in-right">
+                    <h3 style="color: var(--vinho-escuro); margin-bottom: 30px;">Envie sua Mensagem</h3>
+                    
+                    <form>
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assunto">Assunto</label>
+                            <input type="text" id="assunto" name="assunto" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" placeholder="Descreva seu caso ou dúvida detalhadamente..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Naumko Advocacia</h3>
+                    <p>Escritório especializado em Direito Previdenciário, Civil, Família e Consumidor, oferecendo soluções jurídicas personalizadas e humanizadas.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="#inicio">Início</a>
+                    <a href="#sobre">Sobre</a>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#processo">Como Trabalhamos</a>
+                    <a href="#contato">Contato</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>📍 Av. Presidente Getúlio Vargas, 1798, sala 09</p>
+                    <p>📞 (51) 98210-8719</p>
+                    <p>✉️ naumko.advocacia@gmail.com</p>
+                    <p>📷 @cristinanaumko</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Áreas de Atuação</h3>
+                    <a href="#servicos">Direito Previdenciário</a>
+                    <a href="#servicos">Direito Civil e Família</a>
+                    <a href="#servicos">Direito do Consumidor</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Naumko Sociedade Individual de Advocacia. Todos os direitos reservados.</p>
+                <p>OAB/RS 114.687 | CNPJ: 50.910.889/0001-21</p>
+                <p>Desenvolvido com excelência para oferecer a melhor experiência jurídica.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5551982108719" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        📱
+    </a>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('span');
+                
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-answer').forEach(otherAnswer => {
+                    if (otherAnswer !== answer) {
+                        otherAnswer.classList.remove('active');
+                        otherAnswer.previousElementSibling.querySelector('span').textContent = '+';
+                    }
+                });
+                
+                // Toggle current FAQ item
+                answer.classList.toggle('active');
+                icon.textContent = answer.classList.contains('active') ? '×' : '+';
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animation classes
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu functionality (basic)
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            // This would typically toggle a mobile menu
+            alert('Menu mobile - implementar conforme necessário');
+        });
+
+        // Form submission
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Formulário enviado! Entraremos em contato em breve.');
+        });
+
+        // Search functionality
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-input').value;
+            if (searchTerm) {
+                alert(`Buscar por: ${searchTerm}`);
+            }
+        });
+    </script>
+</body>
+</html>
+
